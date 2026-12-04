@@ -7,6 +7,7 @@ CATEGORIES: tuple[tuple[str, str, bool, int], ...] = (
     ("paint", "Краска", True, 10),
     ("corrector", "Корректор", True, 20),
     ("powder", "Осветление", True, 30),
+    ("perm", "Перманентная завивка", True, 35),
     ("pigment", "Прямой пигмент", True, 40),
     ("acid_phase1", "Кислотная смывка · фаза 1", False, 50),
     ("acid_phase2", "Кислотная смывка · фаза 2", False, 60),
@@ -39,6 +40,7 @@ def _product(
         "paint",
         "corrector",
         "powder",
+        "perm",
         "pigment",
         "acid_phase1",
         "acid_phase2",
@@ -128,6 +130,21 @@ PRODUCTS: tuple[dict[str, object], ...] = (
         package_quantity="500", purchase_price_per_package="1700",
     ),
     _product(
+        "perm", "Insight", "Permanente morbida 1B · окрашенные/чувствительные волосы",
+        "9.20", "8.00", unit="ml", package_quantity="350",
+        purchase_price_per_package="2800",
+    ),
+    _product(
+        "perm", "Insight", "Permanente intensa 1A · натуральные/труднозавиваемые волосы",
+        "9.20", "8.00", unit="ml", package_quantity="350",
+        purchase_price_per_package="2800",
+    ),
+    _product(
+        "perm", "Insight", "Neutralizzatore NEUT · нейтрализатор",
+        "5.59", "4.8571428571", unit="ml", package_quantity="350",
+        purchase_price_per_package="1700",
+    ),
+    _product(
         "acid_phase1", "Secta", "Фаза 1", "5.60", "2", stock="1340"
     ),
     _product(
@@ -161,6 +178,13 @@ PRODUCTS: tuple[dict[str, object], ...] = (
     _product("small_consumable", "Salon", "Small consumables", unit="pcs"),
     _product("small_consumable", "Salon", "Towel", "30", "30", unit="pcs"),
     _product("small_consumable", "Salon", "Neck collar", "2", "2", unit="pcs"),
+)
+
+
+PRODUCT_RATES: tuple[tuple[str, str], ...] = (
+    ("perm:insight:permanente-morbida-1b-·-окрашенные/чувствительные-волосы", "9.20"),
+    ("perm:insight:permanente-intensa-1a-·-натуральные/труднозавиваемые-волосы", "9.20"),
+    ("perm:insight:neutralizzatore-neut-·-нейтрализатор", "5.59"),
 )
 
 

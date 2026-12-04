@@ -7,7 +7,7 @@ from typing import Any, AsyncIterator
 
 import asyncpg
 
-from salon_cost_bot.catalog import BRAND_RATES, CATEGORIES, PRODUCTS
+from salon_cost_bot.catalog import BRAND_RATES, CATEGORIES, PRODUCTS, PRODUCT_RATES
 
 logger = logging.getLogger(__name__)
 SCHEMA_VERSION = 2
@@ -669,6 +669,31 @@ class Database:
                             now,
                         ),
                     )
+
+            for sku, rate in PRODUCT_RATES:
+                async with conn.execute(
+                    "SELECT id, category_id, brand_id FROM products WHERE sku = ?",
+                    (sku,),
+                ) as cursor:
+                    product = await cursor.fetchone()
+                if product is None:
+                    raise RuntimeError(f"Seeded product not found for price rule: {sku}")
+                product_id = int(product["id"])
+                await conn.execute(
+                    """INSERT INTO pricing_rules
+                       (rule_key, category_id, brand_id, product_id,
+                        calculation_rate, updated_at)
+                       VALUES (?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(rule_key) DO NOTHING""",
+                    (
+                        f"product:{product_id}",
+                        product["category_id"],
+                        product["brand_id"],
+                        product_id,
+                        rate,
+                        now,
+                    ),
+                )
 
     @staticmethod
     async def _fetchall_on(
