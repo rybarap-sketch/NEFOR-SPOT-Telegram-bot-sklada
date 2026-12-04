@@ -7,7 +7,7 @@ CATEGORIES: tuple[tuple[str, str, bool, int], ...] = (
     ("paint", "Краска", True, 10),
     ("corrector", "Корректор", True, 20),
     ("powder", "Осветление", True, 30),
-    ("perm", "Перманентная завивка", True, 35),
+    ("perm", "Завивка", True, 35),
     ("pigment", "Прямой пигмент", True, 40),
     ("acid_phase1", "Кислотная смывка · фаза 1", False, 50),
     ("acid_phase2", "Кислотная смывка · фаза 2", False, 60),
