@@ -182,8 +182,8 @@ PRODUCTS: tuple[dict[str, object], ...] = (
 
 
 PRODUCT_RATES: tuple[tuple[str, str], ...] = (
-    ("perm:insight:permanente-morbida-1b-·-окрашенные/чувствительные-волосы", "9.20"),
-    ("perm:insight:permanente-intensa-1a-·-натуральные/труднозавиваемые-волосы", "9.20"),
+    ("perm:insight:permanente-morbida-1b-·-окрашенные-чувствительные-волосы", "9.20"),
+    ("perm:insight:permanente-intensa-1a-·-натуральные-труднозавиваемые-волосы", "9.20"),
     ("perm:insight:neutralizzatore-neut-·-нейтрализатор", "5.59"),
 )
 
